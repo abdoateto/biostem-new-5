@@ -1,0 +1,6 @@
+{
+  "name": "BioSTEM Doctors",
+  "description": "An advanced educational platform for high-school STEM biology students supervised by Dr. Abdo Ateto, featuring an AI Tutor, interactive question bank, spaced repetition flashcards, and simulated mock exams.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

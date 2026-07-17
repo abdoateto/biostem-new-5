@@ -1,0 +1,46 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+  
+    // Function to check if user is an admin
+    function isAdmin() {
+      return request.auth != null && (
+        request.auth.token.email == 'abdoateto442@gmail.com' || 
+        get(/databases/$(database)/documents/profiles/$(request.auth.uid)).data.role == 'admin'
+      );
+    }
+
+    match /profiles/{userId} {
+      allow read: if true;
+      allow write: if request.auth != null && (request.auth.uid == userId || isAdmin());
+      
+      match /flashcardProgress/{cardId} {
+        allow read, write: if (request.auth != null && request.auth.uid == userId) || userId == 'simulated_user_id';
+      }
+    }
+    
+    match /questions/{questionId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    
+    match /taxonomy/{taxId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    
+    match /flashcards/{cardId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    
+    match /glossary/{termId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /{document=**} {
+      allow read, write: if false; // Deny all other access
+    }
+  }
+}
